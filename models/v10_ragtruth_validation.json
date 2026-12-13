@@ -1,0 +1,98 @@
+{
+  "dataset": "RAGTruth.csv (local bundled; author: RAGTruth)",
+  "label": "evident_conflict OR baseless_info",
+  "method": "HashingVectorizer + trained SGDClassifier + validation Platt calibration",
+  "split": "context-hash grouped 70/15/15 approx; test untouched until model/threshold frozen",
+  "split_counts": {
+    "train": 10466,
+    "validation": 2239,
+    "test": 2237,
+    "excluded": 148
+  },
+  "threshold": 0.45000000000000007,
+  "validation": {
+    "n": 2239,
+    "positive": 995,
+    "precision": 0.7404,
+    "recall": 0.6392,
+    "f1": 0.6861,
+    "pr_auc": 0.7829,
+    "roc_auc": 0.7911,
+    "brier": 0.1777,
+    "confusion_tn_fp_fn_tp": [
+      1021,
+      223,
+      359,
+      636
+    ]
+  },
+  "test": {
+    "n": 2237,
+    "positive": 1017,
+    "precision": 0.7363,
+    "recall": 0.6205,
+    "f1": 0.6734,
+    "pr_auc": 0.7737,
+    "roc_auc": 0.7682,
+    "brier": 0.1863,
+    "confusion_tn_fp_fn_tp": [
+      994,
+      226,
+      386,
+      631
+    ]
+  },
+  "test_by_task": {
+    "Data2txt": {
+      "n": 780,
+      "positive": 539,
+      "precision": 0.8356,
+      "recall": 0.9239,
+      "f1": 0.8775,
+      "pr_auc": 0.9129,
+      "roc_auc": 0.86,
+      "brier": 0.1332,
+      "confusion_tn_fp_fn_tp": [
+        143,
+        98,
+        41,
+        498
+      ]
+    },
+    "QA": {
+      "n": 768,
+      "positive": 240,
+      "precision": 0.5307,
+      "recall": 0.3958,
+      "f1": 0.4535,
+      "pr_auc": 0.4939,
+      "roc_auc": 0.6682,
+      "brier": 0.2005,
+      "confusion_tn_fp_fn_tp": [
+        444,
+        84,
+        145,
+        95
+      ]
+    },
+    "Summary": {
+      "n": 689,
+      "positive": 238,
+      "precision": 0.4634,
+      "recall": 0.1597,
+      "f1": 0.2375,
+      "pr_auc": 0.4046,
+      "roc_auc": 0.5392,
+      "brier": 0.2305,
+      "confusion_tn_fp_fn_tp": [
+        407,
+        44,
+        200,
+        38
+      ]
+    }
+  },
+  "group_overlap": 0,
+  "trained_seconds": 11.24,
+  "caveat": "Dataset-domain probability only; no guarantee for multilingual, agent logs, adversarial or new domains. Never treat source-free output as verified."
+}

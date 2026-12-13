@@ -1,0 +1,6 @@
+{
+  "id": "sample-001",
+  "query": "What does the evidence say?",
+  "context": "The report states that the bridge opened in 2018.",
+  "output": "The bridge opened in 2018 and was designed by a team of 40 engineers."
+}

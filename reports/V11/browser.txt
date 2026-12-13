@@ -1,0 +1,1 @@
+PASS: Linux launcher, occupied port, real HTTP, lab failure isolation, health loss/recovery, scroll both ways, Persian RTL/offline font and mobile width; real Analyze, closed Findings, disclosure controls and language switch.

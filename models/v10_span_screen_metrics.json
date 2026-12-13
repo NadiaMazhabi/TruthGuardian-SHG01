@@ -1,0 +1,65 @@
+{
+  "method": "RAGTruth hallucinated-offset-overlap supervision; claim sentence-level only",
+  "split": "train/validation/test grouped by context SHA256; no context overlap",
+  "threshold": 0.37499999999999994,
+  "counts": {
+    "train": 15064,
+    "validation": 3213,
+    "test": 3231
+  },
+  "validation": {
+    "samples": 3213,
+    "positives": 984,
+    "precision": 0.6709,
+    "recall": 0.6961,
+    "f1": 0.6833,
+    "pr_auc": 0.7848,
+    "roc_auc": 0.8533,
+    "brier": 0.1279
+  },
+  "test": {
+    "samples": 3231,
+    "positives": 1008,
+    "precision": 0.6885,
+    "recall": 0.6667,
+    "f1": 0.6774,
+    "pr_auc": 0.7832,
+    "roc_auc": 0.8453,
+    "brier": 0.1314
+  },
+  "test_by_task": {
+    "Data2txt": {
+      "samples": 1319,
+      "positives": 539,
+      "precision": 0.8948,
+      "recall": 0.9314,
+      "f1": 0.9127,
+      "pr_auc": 0.9562,
+      "roc_auc": 0.9707,
+      "brier": 0.0604
+    },
+    "QA": {
+      "samples": 988,
+      "positives": 231,
+      "precision": 0.388,
+      "recall": 0.3074,
+      "f1": 0.343,
+      "pr_auc": 0.3486,
+      "roc_auc": 0.6246,
+      "brier": 0.1802
+    },
+    "Summary": {
+      "samples": 924,
+      "positives": 238,
+      "precision": 0.4267,
+      "recall": 0.416,
+      "f1": 0.4213,
+      "pr_auc": 0.4266,
+      "roc_auc": 0.6575,
+      "brier": 0.1807
+    }
+  },
+  "limitations": "Sentence label = any annotated hallucination offset overlap. Not a token span model or NLI. English benchmark domain only.",
+  "sampling": "At most one annotated-positive and one annotated-negative sentence per response; test reflects this selection, not natural prevalence",
+  "seconds": 7.83
+}

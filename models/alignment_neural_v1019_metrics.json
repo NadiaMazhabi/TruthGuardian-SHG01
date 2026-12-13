@@ -1,0 +1,252 @@
+{
+  "scope": "English historical RAGTruth. First sentence per label per response. Exact normalized-context groups. New training groups only outside held validation, calibration and test. Old and new tests identical.",
+  "labels": [
+    "supported screen",
+    "conflict screen",
+    "unsupported screen"
+  ],
+  "architecture": [
+    599,
+    112,
+    40,
+    3
+  ],
+  "seed": 1919,
+  "splits": {
+    "train": {
+      "samples": 17399,
+      "groups": 1915,
+      "group_digest": "06977db34930c1330c466395dc29a26d4121424e99e95adb50aa7ffde5001543"
+    },
+    "validation": {
+      "samples": 419,
+      "groups": 151,
+      "group_digest": "022f75be9a0286013e02c229efeb2a814d9abcc651c60295a1af661109e823c8"
+    },
+    "calibration": {
+      "samples": 407,
+      "groups": 151,
+      "group_digest": "83974d6678cf2ba49aa3af15b1251bd368149646ac585ff2614dffd6e228257f"
+    },
+    "test": {
+      "samples": 792,
+      "groups": 297,
+      "group_digest": "899d22f6659dd24ad0a107bbe6e2cdb471154efb6df30e4ab40dc8dd44112294"
+    }
+  },
+  "best_epoch": 3,
+  "selection": "validation macro F1; patience 5; test used only for evaluation",
+  "temperature": 1.0176706311748838,
+  "history": [
+    {
+      "epoch": 1,
+      "validation_macro_f1": 0.7076553192905394
+    },
+    {
+      "epoch": 2,
+      "validation_macro_f1": 0.7337435245536971
+    },
+    {
+      "epoch": 3,
+      "validation_macro_f1": 0.7435279779746615
+    },
+    {
+      "epoch": 4,
+      "validation_macro_f1": 0.7201081343804882
+    },
+    {
+      "epoch": 5,
+      "validation_macro_f1": 0.7202315700660954
+    },
+    {
+      "epoch": 6,
+      "validation_macro_f1": 0.7229644863202105
+    },
+    {
+      "epoch": 7,
+      "validation_macro_f1": 0.7182406535068743
+    },
+    {
+      "epoch": 8,
+      "validation_macro_f1": 0.7082265341158621
+    }
+  ],
+  "validation": {
+    "v1018": {
+      "n": 419,
+      "macro_f1": 0.6592201080573173,
+      "confusion_matrix": [
+        [
+          247,
+          3,
+          23
+        ],
+        [
+          17,
+          25,
+          22
+        ],
+        [
+          22,
+          7,
+          53
+        ]
+      ],
+      "log_loss": 0.5787809068853869,
+      "ece": 0.032033324312765434,
+      "multiclass_brier": 0.3166309701301964
+    },
+    "v1019": {
+      "n": 419,
+      "macro_f1": 0.7435279779746615,
+      "confusion_matrix": [
+        [
+          255,
+          3,
+          15
+        ],
+        [
+          17,
+          35,
+          12
+        ],
+        [
+          17,
+          8,
+          57
+        ]
+      ],
+      "log_loss": 0.5099595161059102,
+      "ece": 0.04559849647178288,
+      "multiclass_brier": 0.2785201282557792
+    }
+  },
+  "test": {
+    "v1018": {
+      "n": 792,
+      "macro_f1": 0.6891707110385896,
+      "confusion_matrix": [
+        [
+          475,
+          10,
+          48
+        ],
+        [
+          21,
+          55,
+          29
+        ],
+        [
+          55,
+          7,
+          92
+        ]
+      ],
+      "log_loss": 0.5641199844778502,
+      "ece": 0.025088794491808817,
+      "multiclass_brier": 0.3137514395909571
+    },
+    "v1019": {
+      "n": 792,
+      "macro_f1": 0.6975843320547689,
+      "confusion_matrix": [
+        [
+          482,
+          10,
+          41
+        ],
+        [
+          21,
+          61,
+          23
+        ],
+        [
+          51,
+          16,
+          87
+        ]
+      ],
+      "log_loss": 0.5251575095039728,
+      "ece": 0.020821153289741934,
+      "multiclass_brier": 0.2959616767169655
+    }
+  },
+  "test_by_task": {
+    "Data2txt": {
+      "n": 343,
+      "macro_f1": 0.8075829754908733,
+      "confusion_matrix": [
+        [
+          178,
+          4,
+          9
+        ],
+        [
+          2,
+          59,
+          14
+        ],
+        [
+          12,
+          11,
+          54
+        ]
+      ],
+      "log_loss": 0.41024283631253833,
+      "ece": 0.04323010854748875,
+      "multiclass_brier": 0.2329776024619514
+    },
+    "QA": {
+      "n": 223,
+      "macro_f1": 0.4728692792545903,
+      "confusion_matrix": [
+        [
+          157,
+          0,
+          17
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          19,
+          1,
+          22
+        ]
+      ],
+      "log_loss": 0.5246326765700319,
+      "ece": 0.04851287148993111,
+      "multiclass_brier": 0.29455858317494776
+    },
+    "Summary": {
+      "n": 226,
+      "macro_f1": 0.4259846267342519,
+      "confusion_matrix": [
+        [
+          147,
+          6,
+          15
+        ],
+        [
+          13,
+          2,
+          8
+        ],
+        [
+          20,
+          4,
+          11
+        ]
+      ],
+      "log_loss": 0.7000812734372951,
+      "ece": 0.036464665975190894,
+      "multiclass_brier": 0.3929370188821858
+    }
+  },
+  "paired_context_bootstrap_delta_macro_f1_95pct": [
+    -0.025266803476634254,
+    0.04025930033259225
+  ]
+}

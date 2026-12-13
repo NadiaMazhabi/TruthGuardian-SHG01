@@ -1,0 +1,54 @@
+{
+  "train": 10466,
+  "validation": {
+    "n": 2239,
+    "positive": 995,
+    "precision": 0.6017,
+    "recall": 0.8533,
+    "f1": 0.7057,
+    "pr_auc": 0.7969,
+    "roc_auc": 0.8127,
+    "brier": 0.1701,
+    "confusion_tn_fp_fn_tp": [
+      682,
+      562,
+      146,
+      849
+    ]
+  },
+  "test": {
+    "n": 2237,
+    "positive": 1017,
+    "precision": 0.6054,
+    "recall": 0.8102,
+    "f1": 0.693,
+    "pr_auc": 0.7946,
+    "roc_auc": 0.8021,
+    "brier": 0.1749,
+    "confusion_tn_fp_fn_tp": [
+      683,
+      537,
+      193,
+      824
+    ]
+  },
+  "base_same_test": {
+    "n": 2237,
+    "positive": 1017,
+    "precision": 0.7363,
+    "recall": 0.6205,
+    "f1": 0.6734,
+    "pr_auc": 0.7737,
+    "roc_auc": 0.7682,
+    "brier": 0.1863,
+    "confusion_tn_fp_fn_tp": [
+      994,
+      226,
+      386,
+      631
+    ]
+  },
+  "threshold": 0.29000000000000004,
+  "method": "Context-feature logistic model trained on training groups; validation-fitted logistic ensemble with frozen V10 classifier; validation threshold; same grouped held-out test",
+  "limitations": "English RAGTruth only; validation used for fusion and threshold; no independent external test or semantic NLI."
+}

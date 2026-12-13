@@ -1,0 +1,247 @@
+{
+  "architecture": "Shared 3-layer dense PyTorch encoder (192,96,48; ReLU, Dropout .18), response and 3-way claim heads, learned 4096x24 token embedding, local-neighbor token head",
+  "dataset": "RAGTruth.csv; good rows; selected one sentence per label per response; native annotation offsets",
+  "split_counts": {
+    "train": {
+      "responses": 10466,
+      "claims": 15983,
+      "tokens": 362140,
+      "groups": 1759
+    },
+    "early_stop": {
+      "responses": 1117,
+      "claims": 1657,
+      "tokens": 38266,
+      "groups": 188
+    },
+    "calibration": {
+      "responses": 1122,
+      "claims": 1763,
+      "tokens": 40426,
+      "groups": 189
+    },
+    "test": {
+      "responses": 2237,
+      "claims": 3447,
+      "tokens": 78008,
+      "groups": 378
+    }
+  },
+  "best_epoch": 3,
+  "loss_history": [
+    {
+      "epoch": 1,
+      "train_weighted_loss": 1.9268215791038845,
+      "early_stop_log_loss_sum": 1.5612535431128318
+    },
+    {
+      "epoch": 2,
+      "train_weighted_loss": 1.6460176706314087,
+      "early_stop_log_loss_sum": 1.5557057395277816
+    },
+    {
+      "epoch": 3,
+      "train_weighted_loss": 1.5293172926142595,
+      "early_stop_log_loss_sum": 1.4456035803569154
+    },
+    {
+      "epoch": 4,
+      "train_weighted_loss": 1.4327023426691692,
+      "early_stop_log_loss_sum": 1.4680263279101238
+    },
+    {
+      "epoch": 5,
+      "train_weighted_loss": 1.3358137542786805,
+      "early_stop_log_loss_sum": 1.5036797096694974
+    },
+    {
+      "epoch": 6,
+      "train_weighted_loss": 1.248600607332976,
+      "early_stop_log_loss_sum": 1.4952404329745
+    }
+  ],
+  "response_threshold": 0.52,
+  "token_threshold": 0.31,
+  "claim_temperature": 1.061179755901752,
+  "calibration": {
+    "response": {
+      "n": 1122,
+      "positive": 537,
+      "precision": 0.7883,
+      "recall": 0.6797,
+      "f1": 0.73,
+      "pr_auc": 0.8158,
+      "roc_auc": 0.8171,
+      "brier": 0.1711,
+      "confusion_tn_fp_fn_tp": [
+        487,
+        98,
+        172,
+        365
+      ]
+    },
+    "claim": {
+      "n": 1763,
+      "macro_f1": 0.7339618462294889,
+      "log_loss": 0.5135953983806525,
+      "confusion_matrix": [
+        [
+          1004,
+          30,
+          82
+        ],
+        [
+          42,
+          199,
+          56
+        ],
+        [
+          68,
+          61,
+          221
+        ]
+      ],
+      "report": {
+        "SUPPORTED_SCREEN": {
+          "precision": 0.9012567324955116,
+          "recall": 0.899641577060932,
+          "f1-score": 0.9004484304932735,
+          "support": 1116.0
+        },
+        "CONFLICT_SCREEN": {
+          "precision": 0.6862068965517242,
+          "recall": 0.67003367003367,
+          "f1-score": 0.6780238500851788,
+          "support": 297.0
+        },
+        "UNSUPPORTED_SCREEN": {
+          "precision": 0.6155988857938719,
+          "recall": 0.6314285714285715,
+          "f1-score": 0.6234132581100141,
+          "support": 350.0
+        },
+        "accuracy": 0.8077141236528644,
+        "macro avg": {
+          "precision": 0.7343541716137025,
+          "recall": 0.7337012728410578,
+          "f1-score": 0.7339618462294889,
+          "support": 1763.0
+        },
+        "weighted avg": {
+          "precision": 0.8083185319164539,
+          "recall": 0.8077141236528644,
+          "f1-score": 0.8079796779604631,
+          "support": 1763.0
+        }
+      }
+    },
+    "token": {
+      "n": 40426,
+      "positive": 6251,
+      "precision": 0.4906,
+      "recall": 0.6869,
+      "f1": 0.5724,
+      "pr_auc": 0.5579,
+      "roc_auc": 0.8774,
+      "brier": 0.0917,
+      "confusion_tn_fp_fn_tp": [
+        29717,
+        4458,
+        1957,
+        4294
+      ]
+    }
+  },
+  "test": {
+    "response": {
+      "n": 2237,
+      "positive": 1017,
+      "precision": 0.7675,
+      "recall": 0.646,
+      "f1": 0.7015,
+      "pr_auc": 0.7979,
+      "roc_auc": 0.8197,
+      "brier": 0.1698,
+      "confusion_tn_fp_fn_tp": [
+        1021,
+        199,
+        360,
+        657
+      ]
+    },
+    "claim": {
+      "n": 3447,
+      "macro_f1": 0.7038571625410924,
+      "log_loss": 0.530426591378205,
+      "confusion_matrix": [
+        [
+          1956,
+          62,
+          205
+        ],
+        [
+          92,
+          322,
+          85
+        ],
+        [
+          147,
+          144,
+          434
+        ]
+      ],
+      "report": {
+        "SUPPORTED_SCREEN": {
+          "precision": 0.8911161731207289,
+          "recall": 0.8798920377867746,
+          "f1-score": 0.8854685377999094,
+          "support": 2223.0
+        },
+        "CONFLICT_SCREEN": {
+          "precision": 0.6098484848484849,
+          "recall": 0.6452905811623246,
+          "f1-score": 0.6270691333982473,
+          "support": 499.0
+        },
+        "UNSUPPORTED_SCREEN": {
+          "precision": 0.5994475138121547,
+          "recall": 0.5986206896551725,
+          "f1-score": 0.5990338164251208,
+          "support": 725.0
+        },
+        "accuracy": 0.7867711053089643,
+        "macro avg": {
+          "precision": 0.7001373905937894,
+          "recall": 0.7079344362014238,
+          "f1-score": 0.7038571625410924,
+          "support": 3447.0
+        },
+        "weighted avg": {
+          "precision": 0.7890528268931205,
+          "recall": 0.7867711053089643,
+          "f1-score": 0.7878165285764829,
+          "support": 3447.0
+        }
+      }
+    },
+    "token": {
+      "n": 78008,
+      "positive": 12039,
+      "precision": 0.4658,
+      "recall": 0.6606,
+      "f1": 0.5463,
+      "pr_auc": 0.5327,
+      "roc_auc": 0.8586,
+      "brier": 0.0959,
+      "confusion_tn_fp_fn_tp": [
+        56847,
+        9122,
+        4086,
+        7953
+      ]
+    }
+  },
+  "scope": "English dataset screening, sampled claim distribution; token labels overlap original annotation and regex token; no external/web/LLM/NLI calibration; group hash excludes exact context overlap only. Historical dataset, not fresh independent benchmark.",
+  "activation": "Auxiliary neural judge; no replacement of evidence verdict",
+  "seconds": 89.11
+}

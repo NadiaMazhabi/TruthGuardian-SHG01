@@ -1,0 +1,15 @@
+{
+  "sample_id": "demo-001",
+  "question": "What is the capital of France?",
+  "documents": [
+    {
+      "document_id": "doc-1",
+      "text": "Paris is the capital and largest city of France."
+    },
+    {
+      "document_id": "doc-2",
+      "text": "France is a country in Western Europe."
+    }
+  ],
+  "answer": "The capital of France is Paris. France has a population of exactly 200 million people."
+}

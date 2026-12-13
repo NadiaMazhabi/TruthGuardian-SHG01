@@ -1,0 +1,71 @@
+{
+  "fusion_fit": 1229,
+  "threshold_validation": 1010,
+  "test": 2237,
+  "enabled_by_validation": false,
+  "validation_old": {
+    "n": 1010,
+    "positive": 449,
+    "precision": 0.5893,
+    "recall": 0.8597,
+    "f1": 0.6993,
+    "pr_auc": 0.8048,
+    "roc_auc": 0.8149,
+    "brier": 0.1692,
+    "confusion_tn_fp_fn_tp": [
+      292,
+      269,
+      63,
+      386
+    ]
+  },
+  "validation_new": {
+    "n": 1010,
+    "positive": 449,
+    "precision": 0.6609,
+    "recall": 0.7684,
+    "f1": 0.7106,
+    "pr_auc": 0.8066,
+    "roc_auc": 0.8168,
+    "brier": 0.1697,
+    "confusion_tn_fp_fn_tp": [
+      384,
+      177,
+      104,
+      345
+    ]
+  },
+  "test_old": {
+    "n": 2237,
+    "positive": 1017,
+    "precision": 0.5871,
+    "recall": 0.8348,
+    "f1": 0.6894,
+    "pr_auc": 0.7927,
+    "roc_auc": 0.8003,
+    "brier": 0.1762,
+    "confusion_tn_fp_fn_tp": [
+      623,
+      597,
+      168,
+      849
+    ]
+  },
+  "test_new": {
+    "n": 2237,
+    "positive": 1017,
+    "precision": 0.6538,
+    "recall": 0.767,
+    "f1": 0.7059,
+    "pr_auc": 0.7956,
+    "roc_auc": 0.8048,
+    "brier": 0.1754,
+    "confusion_tn_fp_fn_tp": [
+      807,
+      413,
+      237,
+      780
+    ]
+  },
+  "limits": "English RAGTruth only; frozen raw base and raw boosted sentence model trained on disjoint train groups; grouped validation fusion/threshold; same historical test. Not NLI or web-calibrated probability. Old baseline here used interim revised sentence segmentation, not identical to released V10.1 features; candidate is NOT deployed. Final V10.8 restores frozen training-time segmentation for original ensemble."
+}

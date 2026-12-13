@@ -1,0 +1,122 @@
+{
+  "architecture": "13 features -> Dense64 -> Dense32 -> relevance logit; AdamW/ReLU/Dropout",
+  "split_counts": {
+    "train": {
+      "records": 36,
+      "overlap_excluded": 0,
+      "claim_groups": 66,
+      "candidate_pairs": 7859
+    },
+    "validation": {
+      "records": 31,
+      "overlap_excluded": 5,
+      "claim_groups": 69,
+      "candidate_pairs": 9670
+    },
+    "test": {
+      "records": 30,
+      "overlap_excluded": 6,
+      "claim_groups": 33,
+      "candidate_pairs": 2420
+    }
+  },
+  "best_epoch": 1,
+  "validation": {
+    "lexical": {
+      "hit_at_5": 0.855072463768116,
+      "recall_at_5": 0.7449393601567514,
+      "mrr": 0.7733651205842114
+    },
+    "neural": {
+      "hit_at_5": 0.8840579710144928,
+      "recall_at_5": 0.7764146481537786,
+      "mrr": 0.7836865295118067
+    }
+  },
+  "test": {
+    "lexical": {
+      "hit_at_5": 0.9090909090909091,
+      "recall_at_5": 0.7255411255411256,
+      "mrr": 0.6857194392908679
+    },
+    "neural": {
+      "hit_at_5": 0.7878787878787878,
+      "recall_at_5": 0.6627705627705628,
+      "mrr": 0.7489689184421066
+    }
+  },
+  "enabled_by_validation": true,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.8015193901956081,
+      "hit_at_5": 0.8840579710144928,
+      "recall_at_5": 0.7764146481537786,
+      "mrr": 0.7836865295118067
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5647490788251162,
+      "hit_at_5": 0.855072463768116,
+      "recall_at_5": 0.7329363872842134,
+      "mrr": 0.7742010272454752
+    },
+    {
+      "epoch": 3,
+      "loss": 0.42133161425590515,
+      "hit_at_5": 0.8405797101449275,
+      "recall_at_5": 0.7202552278639236,
+      "mrr": 0.768726546826285
+    },
+    {
+      "epoch": 4,
+      "loss": 0.4102577865123749,
+      "hit_at_5": 0.855072463768116,
+      "recall_at_5": 0.7419943582987062,
+      "mrr": 0.772116466814592
+    },
+    {
+      "epoch": 5,
+      "loss": 0.3804473038762808,
+      "hit_at_5": 0.8405797101449275,
+      "recall_at_5": 0.71893770480727,
+      "mrr": 0.7704122652870197
+    },
+    {
+      "epoch": 6,
+      "loss": 0.37505067326128483,
+      "hit_at_5": 0.8260869565217391,
+      "recall_at_5": 0.7130088510523294,
+      "mrr": 0.7635502502089526
+    },
+    {
+      "epoch": 7,
+      "loss": 0.3707645246759057,
+      "hit_at_5": 0.8260869565217391,
+      "recall_at_5": 0.7130088510523294,
+      "mrr": 0.7633785632641468
+    },
+    {
+      "epoch": 8,
+      "loss": 0.36461301799863577,
+      "hit_at_5": 0.8405797101449275,
+      "recall_at_5": 0.7275016046755177,
+      "mrr": 0.7646550868941676
+    },
+    {
+      "epoch": 9,
+      "loss": 0.3423656253144145,
+      "hit_at_5": 0.855072463768116,
+      "recall_at_5": 0.7275016046755177,
+      "mrr": 0.7645302920026593
+    },
+    {
+      "epoch": 10,
+      "loss": 0.345067054964602,
+      "hit_at_5": 0.855072463768116,
+      "recall_at_5": 0.7275016046755177,
+      "mrr": 0.7575909382023926
+    }
+  ],
+  "limits": "Small RAGBench sample, model-annotated supporting sentence keys; exact hash overlap exclusion, not general NLI or web truth. Gate compares lexical baseline, not complete hybrid RAG."
+}

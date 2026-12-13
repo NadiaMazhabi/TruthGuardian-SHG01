@@ -1,0 +1,26 @@
+{
+  "documents": [
+    {
+      "document_id": "doc_001",
+      "language": "en",
+      "text": "The Eiffel Tower is located in Paris, France. It was completed in 1889 and was designed by engineers working for the Compagnie des Etablissements Eiffel."
+    },
+    {
+      "document_id": "doc_002",
+      "language": "en",
+      "text": "The Eiffel Tower was constructed for the 1889 Exposition Universelle. It is a major landmark in Paris."
+    },
+    {
+      "document_id": "doc_003",
+      "language": "en",
+      "text": "The Statue of Liberty is located in New York Harbor in the United States."
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "demo_001",
+      "question": "When was the Eiffel Tower completed and where is it located?",
+      "answer": "The Eiffel Tower was completed in 1889 and is located in Paris, France."
+    }
+  ]
+}

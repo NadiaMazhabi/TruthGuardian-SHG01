@@ -1,0 +1,204 @@
+{
+  "architecture": "14 actual neural response/claim/token aggregate features -> Dense32 -> Dense16 -> sigmoid",
+  "train": 666,
+  "validation": {
+    "aggregate": {
+      "n": 223,
+      "positive": 99,
+      "precision": 0.7113,
+      "recall": 0.697,
+      "f1": 0.7041,
+      "pr_auc": 0.7646,
+      "roc_auc": 0.7807,
+      "brier": 0.1821,
+      "confusion_tn_fp_fn_tp": [
+        96,
+        28,
+        30,
+        69
+      ]
+    },
+    "response": {
+      "n": 223,
+      "positive": 99,
+      "precision": 0.7349,
+      "recall": 0.6162,
+      "f1": 0.6703,
+      "pr_auc": 0.7457,
+      "roc_auc": 0.779,
+      "brier": 0.186,
+      "confusion_tn_fp_fn_tp": [
+        102,
+        22,
+        38,
+        61
+      ]
+    }
+  },
+  "calibration": 233,
+  "test_count": 2237,
+  "best_epoch": 20,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6691508509896018,
+      "validation_loss": 0.6500400304794312
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6268563162196766,
+      "validation_loss": 0.6108092665672302
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5736113082278859,
+      "validation_loss": 0.5829029083251953
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.551942147991874,
+      "validation_loss": 0.5762190818786621
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.536493875763633,
+      "validation_loss": 0.5744832158088684
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5297440723939375,
+      "validation_loss": 0.5668049454689026
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5118417062542655,
+      "validation_loss": 0.5613142848014832
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.502006937157024,
+      "validation_loss": 0.5555822849273682
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5027375573461706,
+      "validation_loss": 0.5488656163215637
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.4822557135061784,
+      "validation_loss": 0.5458377003669739
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.48549050092697144,
+      "validation_loss": 0.5461338758468628
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.48283109881661157,
+      "validation_loss": 0.5449970960617065
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.4843576062809337,
+      "validation_loss": 0.5447090864181519
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.47696756503798743,
+      "validation_loss": 0.541995108127594
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.4739281860264865,
+      "validation_loss": 0.5433523058891296
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.46616175499829376,
+      "validation_loss": 0.541870653629303
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.4716671678152951,
+      "validation_loss": 0.5433974862098694
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.4790291325612502,
+      "validation_loss": 0.5441294312477112
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.46756546334786847,
+      "validation_loss": 0.5423142910003662
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.471649633212523,
+      "validation_loss": 0.541423499584198
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.4802824421362443,
+      "validation_loss": 0.5432595610618591
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.45784856514497235,
+      "validation_loss": 0.5434409379959106
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.46034902334213257,
+      "validation_loss": 0.5447866320610046
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.46278468587181787,
+      "validation_loss": 0.542765736579895
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.45394552566788415,
+      "validation_loss": 0.5445934534072876
+    }
+  ],
+  "test": {
+    "aggregate": {
+      "n": 2237,
+      "positive": 1017,
+      "precision": 0.7106,
+      "recall": 0.7365,
+      "f1": 0.7233,
+      "pr_auc": 0.8054,
+      "roc_auc": 0.825,
+      "brier": 0.1695,
+      "confusion_tn_fp_fn_tp": [
+        915,
+        305,
+        268,
+        749
+      ]
+    },
+    "response": {
+      "n": 2237,
+      "positive": 1017,
+      "precision": 0.7675,
+      "recall": 0.646,
+      "f1": 0.7015,
+      "pr_auc": 0.7979,
+      "roc_auc": 0.8197,
+      "brier": 0.1698,
+      "confusion_tn_fp_fn_tp": [
+        1021,
+        199,
+        360,
+        657
+      ]
+    }
+  },
+  "enabled_by_validation": true,
+  "limits": "Meta-training on base-held-out context groups; raw features use all runtime sentences, no annotation-informed selection. Historical test; no NLI/LLM/FactScore verification features because no real semantic runtime available. Validation reused for early stop; small folds, calibration-domain only."
+}

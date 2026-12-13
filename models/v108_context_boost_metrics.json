@@ -1,0 +1,155 @@
+{
+  "train": 15983,
+  "validation": 3420,
+  "test": 3447,
+  "enabled_by_validation": true,
+  "validation_old": {
+    "macro_f1": 0.6219331329370648,
+    "log_loss": 0.6112386056720406,
+    "report": {
+      "SUPPORTED_SCREEN": {
+        "precision": 0.8269617706237424,
+        "recall": 0.9219380888290714,
+        "f1-score": 0.8718710224862113,
+        "support": 2229.0
+      },
+      "CONFLICT_SCREEN": {
+        "precision": 0.6094674556213018,
+        "recall": 0.3938814531548757,
+        "f1-score": 0.47851335656213706,
+        "support": 523.0
+      },
+      "UNSUPPORTED_SCREEN": {
+        "precision": 0.5460636515912898,
+        "recall": 0.4880239520958084,
+        "f1-score": 0.5154150197628459,
+        "support": 668.0
+      },
+      "accuracy": 0.7564327485380117,
+      "macro avg": {
+        "precision": 0.660830959278778,
+        "recall": 0.6012811646932518,
+        "f1-score": 0.6219331329370648,
+        "support": 3420.0
+      },
+      "weighted avg": {
+        "precision": 0.7388361945243404,
+        "recall": 0.7564327485380117,
+        "f1-score": 0.7420936338612116,
+        "support": 3420.0
+      }
+    }
+  },
+  "validation_new": {
+    "macro_f1": 0.6633475561541285,
+    "log_loss": 0.559393514162503,
+    "report": {
+      "SUPPORTED_SCREEN": {
+        "precision": 0.843065693430657,
+        "recall": 0.9327052489905787,
+        "f1-score": 0.8856230031948882,
+        "support": 2229.0
+      },
+      "CONFLICT_SCREEN": {
+        "precision": 0.6735751295336787,
+        "recall": 0.497131931166348,
+        "f1-score": 0.5720572057205721,
+        "support": 523.0
+      },
+      "UNSUPPORTED_SCREEN": {
+        "precision": 0.579225352112676,
+        "recall": 0.49251497005988026,
+        "f1-score": 0.5323624595469255,
+        "support": 668.0
+      },
+      "accuracy": 0.7801169590643274,
+      "macro avg": {
+        "precision": 0.6986220583590038,
+        "recall": 0.640784050072269,
+        "f1-score": 0.6633475561541285,
+        "support": 3420.0
+      },
+      "weighted avg": {
+        "precision": 0.7656127949164667,
+        "recall": 0.7801169590643274,
+        "f1-score": 0.768671846693161,
+        "support": 3420.0
+      }
+    }
+  },
+  "test_old": {
+    "macro_f1": 0.6098649158097406,
+    "log_loss": 0.6218036727774285,
+    "report": {
+      "SUPPORTED_SCREEN": {
+        "precision": 0.8137019230769231,
+        "recall": 0.9136302294197031,
+        "f1-score": 0.8607755880483153,
+        "support": 2223.0
+      },
+      "CONFLICT_SCREEN": {
+        "precision": 0.5963302752293578,
+        "recall": 0.3907815631262525,
+        "f1-score": 0.4721549636803874,
+        "support": 499.0
+      },
+      "UNSUPPORTED_SCREEN": {
+        "precision": 0.5368589743589743,
+        "recall": 0.46206896551724136,
+        "f1-score": 0.4966641957005189,
+        "support": 725.0
+      },
+      "accuracy": 0.7429648970118944,
+      "macro avg": {
+        "precision": 0.6489637242217517,
+        "recall": 0.588826919354399,
+        "f1-score": 0.6098649158097406,
+        "support": 3447.0
+      },
+      "weighted avg": {
+        "precision": 0.7240066546996536,
+        "recall": 0.7429648970118944,
+        "f1-score": 0.7279347261360006,
+        "support": 3447.0
+      }
+    }
+  },
+  "test_new": {
+    "macro_f1": 0.642587578545713,
+    "log_loss": 0.5710310627230196,
+    "report": {
+      "SUPPORTED_SCREEN": {
+        "precision": 0.8311948676824379,
+        "recall": 0.9325236167341431,
+        "f1-score": 0.8789484842060632,
+        "support": 2223.0
+      },
+      "CONFLICT_SCREEN": {
+        "precision": 0.6411764705882353,
+        "recall": 0.43687374749499,
+        "f1-score": 0.5196662693682956,
+        "support": 499.0
+      },
+      "UNSUPPORTED_SCREEN": {
+        "precision": 0.5774877650897227,
+        "recall": 0.4882758620689655,
+        "f1-score": 0.5291479820627802,
+        "support": 725.0
+      },
+      "accuracy": 0.7673339135480127,
+      "macro avg": {
+        "precision": 0.6832863677867986,
+        "recall": 0.6192244087660329,
+        "f1-score": 0.642587578545713,
+        "support": 3447.0
+      },
+      "weighted avg": {
+        "precision": 0.7503254654399878,
+        "recall": 0.7673339135480127,
+        "f1-score": 0.7533647333334417,
+        "support": 3447.0
+      }
+    }
+  },
+  "limitations": "Same RAGTruth English selected sentence labels, exact context-hash grouped splits; no web, token-span or general NLI calibration. Validation selects deployment; test not used for fitting or selection. Previous reports already examined; not a new external benchmark."
+}

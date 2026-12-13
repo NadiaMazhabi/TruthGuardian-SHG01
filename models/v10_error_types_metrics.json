@@ -1,0 +1,25 @@
+{
+  "split": "grouped by reference context; held-out test after threshold/calibration selection",
+  "labels": {
+    "EVIDENT_CONFLICT": {
+      "threshold": 0.39,
+      "test_n": 2237,
+      "test_positive": 506,
+      "test_precision": 0.6757,
+      "test_recall": 0.5889,
+      "test_f1": 0.6294,
+      "test_pr_auc": 0.6745
+    },
+    "BASELESS_INFORMATION": {
+      "threshold": 0.3,
+      "test_n": 2237,
+      "test_positive": 768,
+      "test_precision": 0.5323,
+      "test_recall": 0.6654,
+      "test_f1": 0.5914,
+      "test_pr_auc": 0.6072
+    }
+  },
+  "elapsed_seconds": 16.14,
+  "limitation": "Two RAGTruth response-level error categories ONLY, English benchmark distribution. Not exact hallucinatory span label or calibrated medical/legal risk."
+}

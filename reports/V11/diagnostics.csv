@@ -1,0 +1,9 @@
+case,document,answer,expected,actual,accepted_quotes
+exact,The Cedar Archive was founded in 1986.,The Cedar Archive was founded in 1986.,GROUNDED,GROUNDED,The Cedar Archive was founded in 1986.
+number,The Cedar Archive was founded in 1986.,The Cedar Archive was founded in 1989.,HALLUCINATED,HALLUCINATED,The Cedar Archive was founded in 1986.
+missing,The hall has blue chairs.,The hall has four projectors.,REVIEW_REQUIRED,REVIEW_REQUIRED,
+compound,The Cedar Archive was founded in 1986. The forum received 45 visitors in 2024.,The Cedar Archive was founded in 1986. The forum received 50 visitors in 2024.,HALLUCINATED,HALLUCINATED,The Cedar Archive was founded in 1986. | The forum received 45 visitors in 2024.
+persian,این جعبه آبی است.,این جعبه قرمز است.,HALLUCINATED,HALLUCINATED,این جعبه آبی است.
+qualification,The machines work outdoors only when the temperature is above freezing.,The machines work outdoors at every temperature.,HALLUCINATED,HALLUCINATED,The machines work outdoors only when the temperature is above freezing.
+ambiguous,The two reports give different totals of 32 and 38 visitors. Neither has been verified.,The venue had exactly 32 visitors.,REVIEW_REQUIRED,REVIEW_REQUIRED,
+incomplete,The rule requires both a badge and an appointment.,The rule requires a badge.,REVIEW_REQUIRED,REVIEW_REQUIRED,The rule requires both a badge and an appointment.

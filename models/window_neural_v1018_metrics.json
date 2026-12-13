@@ -1,0 +1,152 @@
+{
+  "scope": "English RAGTruth historical annotated sentence classification; sampled one sentence per label per response; exact context grouped, not fresh blind evaluation; no actual NLI/LLM traces. Research candidate only.",
+  "architecture": "544 features, Dense192/ReLU/Dropout -> Dense64/ReLU/Dropout -> 3 logits; actual dimension 544",
+  "split_counts": {
+    "train": {
+      "n": 3733,
+      "groups": 1375
+    },
+    "validation": {
+      "n": 419,
+      "groups": 151
+    },
+    "calibration": {
+      "n": 407,
+      "groups": 151
+    },
+    "test": {
+      "n": 792,
+      "groups": 297
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_weighted_loss": 0.8983366211255391,
+      "validation_loss": 0.6410295963287354
+    },
+    {
+      "epoch": 2,
+      "train_weighted_loss": 0.6152275015910467,
+      "validation_loss": 0.5781941413879395
+    },
+    {
+      "epoch": 3,
+      "train_weighted_loss": 0.48321082492669426,
+      "validation_loss": 0.5991107225418091
+    },
+    {
+      "epoch": 4,
+      "train_weighted_loss": 0.3606189340353012,
+      "validation_loss": 0.6764853596687317
+    },
+    {
+      "epoch": 5,
+      "train_weighted_loss": 0.2512081722418467,
+      "validation_loss": 0.7330375909805298
+    }
+  ],
+  "best_epoch": 2,
+  "temperature": 0.9775369348466694,
+  "validation": {
+    "neural": {
+      "n": 419,
+      "macro_f1": 0.6592201080573173,
+      "log_loss": 0.5787809068853869,
+      "multiclass_brier": 0.3166309701301964,
+      "ece": 0.032033324312765434,
+      "confusion_matrix": [
+        [
+          247,
+          3,
+          23
+        ],
+        [
+          17,
+          25,
+          22
+        ],
+        [
+          22,
+          7,
+          53
+        ]
+      ]
+    },
+    "logistic": {
+      "n": 419,
+      "macro_f1": 0.5710571029563137,
+      "log_loss": 1.0907802770946096,
+      "multiclass_brier": 0.5114328553055083,
+      "ece": 0.20275579244736272,
+      "confusion_matrix": [
+        [
+          207,
+          31,
+          35
+        ],
+        [
+          13,
+          33,
+          18
+        ],
+        [
+          18,
+          23,
+          41
+        ]
+      ]
+    }
+  },
+  "test": {
+    "neural": {
+      "n": 792,
+      "macro_f1": 0.6891707110385896,
+      "log_loss": 0.5641199844778502,
+      "multiclass_brier": 0.3137514395909571,
+      "ece": 0.025088794491808817,
+      "confusion_matrix": [
+        [
+          475,
+          10,
+          48
+        ],
+        [
+          21,
+          55,
+          29
+        ],
+        [
+          55,
+          7,
+          92
+        ]
+      ]
+    },
+    "logistic": {
+      "n": 792,
+      "macro_f1": 0.5828498152916655,
+      "log_loss": 1.1204774944151514,
+      "multiclass_brier": 0.49798549443001694,
+      "ece": 0.19022343573239187,
+      "confusion_matrix": [
+        [
+          402,
+          58,
+          73
+        ],
+        [
+          11,
+          65,
+          29
+        ],
+        [
+          46,
+          35,
+          73
+        ]
+      ]
+    }
+  },
+  "enabled": false
+}

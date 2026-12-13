@@ -1,0 +1,34 @@
+{
+  "Question": "آیا این تاریخ درست است؟",
+  "Retrieved Documents": [
+    {
+      "id": "D1",
+      "title": "French source",
+      "language": "fr",
+      "text": "Le premier événement a eu lieu en 1998."
+    }
+  ],
+  "AI Answer": "El evento ocurrió en el año 2001.",
+  "Evidence": [
+    {
+      "document_id": "D1",
+      "quote": "en 1998"
+    }
+  ],
+  "Agent Logs": [
+    {
+      "step_id": "1",
+      "action": "retrieval",
+      "used_document_ids": [
+        "D1"
+      ]
+    }
+  ],
+  "language": "fa",
+  "search_languages": [
+    "fa",
+    "fr",
+    "es"
+  ],
+  "search_mode": "supplied_only"
+}

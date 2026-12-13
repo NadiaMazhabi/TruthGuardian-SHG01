@@ -1,0 +1,236 @@
+{
+  "architecture": "28 actual neural response/claim/token features from two independently trained seeds -> Dense32 -> Dense16 -> sigmoid",
+  "train": 666,
+  "validation": {
+    "aggregate": {
+      "n": 223,
+      "positive": 99,
+      "precision": 0.6698,
+      "recall": 0.7172,
+      "f1": 0.6927,
+      "pr_auc": 0.764,
+      "roc_auc": 0.774,
+      "brier": 0.1861,
+      "confusion_tn_fp_fn_tp": [
+        89,
+        35,
+        28,
+        71
+      ]
+    },
+    "response": {
+      "n": 223,
+      "positive": 99,
+      "precision": 0.7349,
+      "recall": 0.6162,
+      "f1": 0.6703,
+      "pr_auc": 0.7457,
+      "roc_auc": 0.779,
+      "brier": 0.186,
+      "confusion_tn_fp_fn_tp": [
+        102,
+        22,
+        38,
+        61
+      ]
+    },
+    "previous_aggregate_same_runtime": {
+      "n": 223,
+      "positive": 99,
+      "precision": 0.7041,
+      "recall": 0.697,
+      "f1": 0.7005,
+      "pr_auc": 0.7639,
+      "roc_auc": 0.7799,
+      "brier": 0.1824,
+      "confusion_tn_fp_fn_tp": [
+        95,
+        29,
+        30,
+        69
+      ]
+    }
+  },
+  "calibration": 233,
+  "test_count": 2237,
+  "best_epoch": 14,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6609994064677845,
+      "validation_loss": 0.6353648900985718
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6074309619990262,
+      "validation_loss": 0.5903775095939636
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5656476996161721,
+      "validation_loss": 0.576487123966217
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5433429750529203,
+      "validation_loss": 0.576654314994812
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5236993134021759,
+      "validation_loss": 0.570949137210846
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5223517986861143,
+      "validation_loss": 0.56329745054245
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5009985647418282,
+      "validation_loss": 0.5618951916694641
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.4926386611028151,
+      "validation_loss": 0.558772087097168
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.49104324795983056,
+      "validation_loss": 0.5563655495643616
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.4835664115168832,
+      "validation_loss": 0.5565185546875
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.47565604881806806,
+      "validation_loss": 0.5583350658416748
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.48660667917945166,
+      "validation_loss": 0.5579589009284973
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.480673917315223,
+      "validation_loss": 0.5562114119529724
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.48313954743472015,
+      "validation_loss": 0.5530323386192322
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.46312306956811383,
+      "validation_loss": 0.5575287342071533
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.4662255590612238,
+      "validation_loss": 0.5552871823310852
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.4636536186391657,
+      "validation_loss": 0.5564637184143066
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.45863096009601245,
+      "validation_loss": 0.5566224455833435
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.4582872417840091,
+      "validation_loss": 0.5571597814559937
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.45543026653203095,
+      "validation_loss": 0.5579995512962341
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.47474162957885047,
+      "validation_loss": 0.557170569896698
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.450618638233705,
+      "validation_loss": 0.5565200448036194
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.4721423387527466,
+      "validation_loss": 0.5603728890419006
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.4612332528287714,
+      "validation_loss": 0.5556214451789856
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.46689709479158575,
+      "validation_loss": 0.5558953285217285
+    }
+  ],
+  "test": {
+    "aggregate": {
+      "n": 2237,
+      "positive": 1017,
+      "precision": 0.7022,
+      "recall": 0.7512,
+      "f1": 0.7259,
+      "pr_auc": 0.7992,
+      "roc_auc": 0.823,
+      "brier": 0.1709,
+      "confusion_tn_fp_fn_tp": [
+        896,
+        324,
+        253,
+        764
+      ]
+    },
+    "response": {
+      "n": 2237,
+      "positive": 1017,
+      "precision": 0.7675,
+      "recall": 0.646,
+      "f1": 0.7015,
+      "pr_auc": 0.7979,
+      "roc_auc": 0.8197,
+      "brier": 0.1698,
+      "confusion_tn_fp_fn_tp": [
+        1021,
+        199,
+        360,
+        657
+      ]
+    },
+    "previous_aggregate_same_runtime": {
+      "n": 2237,
+      "positive": 1017,
+      "precision": 0.71,
+      "recall": 0.7365,
+      "f1": 0.723,
+      "pr_auc": 0.8057,
+      "roc_auc": 0.8257,
+      "brier": 0.1691,
+      "confusion_tn_fp_fn_tp": [
+        914,
+        306,
+        268,
+        749
+      ]
+    }
+  },
+  "enabled_by_validation": false,
+  "limits": "Meta-training on base-held-out context groups; raw features use all runtime sentences, no annotation-informed selection. Historical test; no NLI/LLM/FactScore verification features because no real semantic runtime available. Validation reused for early stop; small folds, calibration-domain only. Current sentence splitter used for both candidates; historical test is not a new independent test."
+}

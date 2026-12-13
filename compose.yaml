@@ -1,0 +1,5 @@
+services:
+  verity:
+    build: .
+    ports:
+      - "127.0.0.1:7890:7890"

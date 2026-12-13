@@ -1,0 +1,46 @@
+{
+  "train": 15983,
+  "validation": 3420,
+  "test": 3447,
+  "labels": [
+    "SUPPORTED_SCREEN",
+    "CONFLICT_SCREEN",
+    "UNSUPPORTED_SCREEN"
+  ],
+  "test_report": {
+    "SUPPORTED_SCREEN": {
+      "precision": 0.8137019230769231,
+      "recall": 0.9136302294197031,
+      "f1-score": 0.8607755880483153,
+      "support": 2223.0
+    },
+    "CONFLICT_SCREEN": {
+      "precision": 0.5963302752293578,
+      "recall": 0.3907815631262525,
+      "f1-score": 0.4721549636803874,
+      "support": 499.0
+    },
+    "UNSUPPORTED_SCREEN": {
+      "precision": 0.5368589743589743,
+      "recall": 0.46206896551724136,
+      "f1-score": 0.4966641957005189,
+      "support": 725.0
+    },
+    "accuracy": 0.7429648970118944,
+    "macro avg": {
+      "precision": 0.6489637242217517,
+      "recall": 0.588826919354399,
+      "f1-score": 0.6098649158097406,
+      "support": 3447.0
+    },
+    "weighted avg": {
+      "precision": 0.7240066546996536,
+      "recall": 0.7429648970118944,
+      "f1-score": 0.7279347261360006,
+      "support": 3447.0
+    }
+  },
+  "log_loss": 0.6218036727774285,
+  "balanced_accuracy": 0.588826919354399,
+  "limitations": "English RAGTruth selected sentence-overlap labels; at most one per category per answer; conflict precedence. Context hash grouped. Not semantic entailment or web/cross-language calibration."
+}

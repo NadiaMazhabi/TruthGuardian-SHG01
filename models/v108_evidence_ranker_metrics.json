@@ -1,0 +1,49 @@
+{
+  "dataset": "Bundled RAGBench sample CSV files (covidqa, cuad, delucionqa)",
+  "split_counts": {
+    "train": {
+      "records": 36,
+      "overlapping_records_excluded": 0,
+      "claim_groups": 66,
+      "candidate_pairs": 7859
+    },
+    "validation": {
+      "records": 31,
+      "overlapping_records_excluded": 5,
+      "claim_groups": 69,
+      "candidate_pairs": 9670
+    },
+    "test": {
+      "records": 30,
+      "overlapping_records_excluded": 6,
+      "claim_groups": 33,
+      "candidate_pairs": 2420
+    }
+  },
+  "validation": {
+    "lexical": {
+      "hit_at_5": 0.855072463768116,
+      "recall_at_5": 0.7449393601567514,
+      "mrr": 0.7733651205842114
+    },
+    "learned": {
+      "hit_at_5": 0.8260869565217391,
+      "recall_at_5": 0.7249653727914598,
+      "mrr": 0.7400614204100542
+    }
+  },
+  "test": {
+    "lexical": {
+      "hit_at_5": 0.9090909090909091,
+      "recall_at_5": 0.7255411255411256,
+      "mrr": 0.6857194392908679
+    },
+    "learned": {
+      "hit_at_5": 0.7575757575757576,
+      "recall_at_5": 0.6893939393939394,
+      "mrr": 0.7090563330681907
+    }
+  },
+  "enabled_by_validation": false,
+  "limits": "Small sample, RAGBench model-annotated supporting sentence keys, not human truth/NLI. Exact document/question overlap exclusion; paraphrase overlap not assessed. Comparison is lexical overlap baseline, not V9 end-to-end or full BM25. No probability of hallucination."
+}

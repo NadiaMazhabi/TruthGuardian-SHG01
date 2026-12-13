@@ -1,0 +1,65 @@
+[
+  {
+    "name": "ragbench_covidqa_train.csv",
+    "bytes": 9176265,
+    "sample_rows": 12,
+    "original_full_data": "in separate research archive",
+    "train_part": "train"
+  },
+  {
+    "name": "ragbench_covidqa_validation.csv",
+    "bytes": 1935870,
+    "sample_rows": 12,
+    "original_full_data": "in separate research archive",
+    "train_part": "validation"
+  },
+  {
+    "name": "ragbench_covidqa_test.csv",
+    "bytes": 1754938,
+    "sample_rows": 12,
+    "original_full_data": "in separate research archive",
+    "train_part": "test"
+  },
+  {
+    "name": "ragbench_cuad_train.csv",
+    "bytes": 183261694,
+    "sample_rows": 12,
+    "original_full_data": "in separate research archive",
+    "train_part": "train"
+  },
+  {
+    "name": "ragbench_cuad_validation.csv",
+    "bytes": 57614532,
+    "sample_rows": 12,
+    "original_full_data": "in separate research archive",
+    "train_part": "validation"
+  },
+  {
+    "name": "ragbench_cuad_test.csv",
+    "bytes": 47031008,
+    "sample_rows": 12,
+    "original_full_data": "in separate research archive",
+    "train_part": "test"
+  },
+  {
+    "name": "ragbench_delucionqa_train.csv",
+    "bytes": 19187271,
+    "sample_rows": 12,
+    "original_full_data": "in separate research archive",
+    "train_part": "train"
+  },
+  {
+    "name": "ragbench_delucionqa_validation.csv",
+    "bytes": 2241855,
+    "sample_rows": 12,
+    "original_full_data": "in separate research archive",
+    "train_part": "validation"
+  },
+  {
+    "name": "ragbench_delucionqa_test.csv",
+    "bytes": 2463593,
+    "sample_rows": 12,
+    "original_full_data": "in separate research archive",
+    "train_part": "test"
+  }
+]

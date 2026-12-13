@@ -1,0 +1,25 @@
+pair,source,answer,expected,actual,seconds
+en,The library closes on Sundays.,The library closes on Sundays.,GROUNDED,GROUNDED,0.327308654999797
+en,The library closes on Sundays.,The library opens on Sundays.,HALLUCINATED,HALLUCINATED,0.33592539100004615
+en,The library closes on Sundays.,The library has three elevators.,REVIEW_REQUIRED,REVIEW_REQUIRED,0.2862453949999235
+fa,کتابخانه روز یکشنبه بسته است.,کتابخانه روز یکشنبه بسته است.,GROUNDED,GROUNDED,0.2628438740000547
+fa,کتابخانه روز یکشنبه بسته است.,کتابخانه روز یکشنبه باز است.,HALLUCINATED,HALLUCINATED,0.2728041420000409
+fa,کتابخانه روز یکشنبه بسته است.,کتابخانه سه آسانسور دارد.,REVIEW_REQUIRED,REVIEW_REQUIRED,0.2944547170000078
+fa-en,The library closes on Sundays.,کتابخانه روز یکشنبه بسته است.,GROUNDED,GROUNDED,0.3464758190000339
+fa-en,The library closes on Sundays.,کتابخانه روز یکشنبه باز است.,HALLUCINATED,HALLUCINATED,0.43555179700001645
+fa-en,The library closes on Sundays.,کتابخانه سه آسانسور دارد.,REVIEW_REQUIRED,REVIEW_REQUIRED,0.3302204960000381
+de,Die Bibliothek ist sonntags geschlossen.,Die Bibliothek ist sonntags geschlossen.,GROUNDED,GROUNDED,0.2815992210000786
+de,Die Bibliothek ist sonntags geschlossen.,Die Bibliothek ist sonntags geöffnet.,HALLUCINATED,HALLUCINATED,0.29534962200000336
+de,Die Bibliothek ist sonntags geschlossen.,Die Bibliothek hat drei Aufzüge.,REVIEW_REQUIRED,REVIEW_REQUIRED,0.36957622499994613
+fr,La bibliothèque ferme le dimanche.,La bibliothèque ferme le dimanche.,GROUNDED,GROUNDED,0.36313186600000336
+fr,La bibliothèque ferme le dimanche.,La bibliothèque ouvre le dimanche.,HALLUCINATED,HALLUCINATED,0.3002271180000662
+fr,La bibliothèque ferme le dimanche.,La bibliothèque possède trois ascenseurs.,REVIEW_REQUIRED,REVIEW_REQUIRED,0.3048678730001484
+es,La biblioteca cierra los domingos.,La biblioteca cierra los domingos.,GROUNDED,GROUNDED,0.25826333500003784
+es,La biblioteca cierra los domingos.,La biblioteca abre los domingos.,HALLUCINATED,HALLUCINATED,0.2712748849999116
+es,La biblioteca cierra los domingos.,La biblioteca tiene tres ascensores.,REVIEW_REQUIRED,REVIEW_REQUIRED,0.2646455000001424
+ko,도서관은 일요일에 문을 닫는다.,도서관은 일요일에 문을 닫는다.,GROUNDED,GROUNDED,0.3233425720000014
+ko,도서관은 일요일에 문을 닫는다.,도서관은 일요일에 문을 연다.,HALLUCINATED,HALLUCINATED,0.4050845980000304
+ko,도서관은 일요일에 문을 닫는다.,도서관에는 엘리베이터가 세 대 있다.,REVIEW_REQUIRED,REVIEW_REQUIRED,0.3206864169999335
+ru,Библиотека закрыта по воскресеньям.,Библиотека закрыта по воскресеньям.,GROUNDED,GROUNDED,0.25179739200007134
+ru,Библиотека закрыта по воскресеньям.,Библиотека открыта по воскресеньям.,HALLUCINATED,HALLUCINATED,0.26125584200008234
+ru,Библиотека закрыта по воскресеньям.,В библиотеке три лифта.,REVIEW_REQUIRED,REVIEW_REQUIRED,0.32445465000000695

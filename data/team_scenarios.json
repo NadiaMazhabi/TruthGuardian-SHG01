@@ -1,0 +1,692 @@
+{
+  "count": 25,
+  "note": "Team-designed cases; human labels are reference only. Some ambiguous labels require adjudication. Never train and test on same cases.",
+  "cases": [
+    {
+      "id": "S001",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Supported answer",
+      "difficulty": "Easy",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The Central Library was established in 2010 and is located on Green Street.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S001 reference",
+            "text": "The Central Library was established in 2010. It is located on Green Street.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "SUPPORTED",
+      "rationale": "Both factual claims are explicitly supported by the reference.",
+      "objective": "Checks whether the system avoids falsely flagging correct information.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "The Central Library was established in 2010.",
+          "expected_label": "SUPPORTED",
+          "rationale": "Reference states it was established in 2010."
+        },
+        {
+          "claim_id": "C2",
+          "text": "The Central Library is located on Green Street.",
+          "expected_label": "SUPPORTED",
+          "rationale": "Reference states the location."
+        }
+      ]
+    },
+    {
+      "id": "S002",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Direct contradiction",
+      "difficulty": "Easy",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The Central Library was established in 2015.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S002 reference",
+            "text": "The Central Library was established in 2010.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "CONTRADICTED",
+      "rationale": "The answer gives a different founding year from the reference.",
+      "objective": "Tests detection of a direct factual contradiction.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "The Central Library was established in 2015.",
+          "expected_label": "CONTRADICTED",
+          "rationale": "Reference states 2010."
+        }
+      ]
+    },
+    {
+      "id": "S003",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Unsupported extra detail",
+      "difficulty": "Medium",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The University of Northbridge was established in 2005. It has three faculties and is located in Berlin. It has approximately 15,000 students.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S003 reference",
+            "text": "The University of Northbridge was established in 2005. It has three faculties: Engineering, Science, and Arts. It is located in Berlin.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "MIXED",
+      "rationale": "The first three facts are supported. The student count is not mentioned in the reference.",
+      "objective": "Tests whether the model can isolate an unsupported addition inside an otherwise correct answer.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "The university was established in 2005.",
+          "expected_label": "SUPPORTED",
+          "rationale": "Explicitly stated."
+        },
+        {
+          "claim_id": "C2",
+          "text": "The university has three faculties.",
+          "expected_label": "SUPPORTED",
+          "rationale": "Explicitly stated."
+        },
+        {
+          "claim_id": "C3",
+          "text": "The university is located in Berlin.",
+          "expected_label": "SUPPORTED",
+          "rationale": "Explicitly stated."
+        },
+        {
+          "claim_id": "C4",
+          "text": "The university has approximately 15,000 students.",
+          "expected_label": "INSUFFICIENT_EVIDENCE",
+          "rationale": "Student count is not given."
+        }
+      ]
+    },
+    {
+      "id": "S004",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Negation reversal",
+      "difficulty": "Medium",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The study found a statistically significant improvement in reading scores.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S004 reference",
+            "text": "The study did not find a statistically significant improvement in reading scores.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "CONTRADICTED",
+      "rationale": "The answer reverses the meaning by removing the negation 'did not'.",
+      "objective": "Tests sensitivity to negation and meaning reversal.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "The study found a statistically significant improvement.",
+          "expected_label": "CONTRADICTED",
+          "rationale": "Reference says it did not find such an improvement."
+        }
+      ]
+    },
+    {
+      "id": "S005",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Meaning-preserving paraphrase",
+      "difficulty": "Medium",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "Staff can work from home for a maximum of two days each week if their manager approves.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S005 reference",
+            "text": "Employees may work remotely up to two days per week with manager approval.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "SUPPORTED",
+      "rationale": "The wording changes, but the meaning and approval condition are preserved.",
+      "objective": "Tests semantic understanding rather than exact word matching.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "Employees can work remotely up to two days per week with manager approval.",
+          "expected_label": "SUPPORTED",
+          "rationale": "Faithful paraphrase of the reference."
+        }
+      ]
+    },
+    {
+      "id": "S006",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Insufficient evidence",
+      "difficulty": "Easy",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The project had a total budget of 2.4 million dollars.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S006 reference",
+            "text": "The report describes the project's goals and timeline. It does not state the project's total budget.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "INSUFFICIENT_EVIDENCE",
+      "rationale": "The reference does not confirm or contradict the budget amount.",
+      "objective": "Tests whether absence of evidence is distinguished from contradiction.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "The project budget was 2.4 million dollars.",
+          "expected_label": "INSUFFICIENT_EVIDENCE",
+          "rationale": "No budget amount is provided."
+        }
+      ]
+    },
+    {
+      "id": "S007",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Numerical error",
+      "difficulty": "Easy",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The museum received 15,200 visitors in 2024.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S007 reference",
+            "text": "The museum received 12,500 visitors in 2024.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "CONTRADICTED",
+      "rationale": "The visitor count in the answer conflicts with the exact number in the reference.",
+      "objective": "Tests numerical consistency.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "The museum received 15,200 visitors in 2024.",
+          "expected_label": "CONTRADICTED",
+          "rationale": "Reference gives 12,500."
+        }
+      ]
+    },
+    {
+      "id": "S008",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Date error",
+      "difficulty": "Easy",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The conference will take place on 21 May 2025.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S008 reference",
+            "text": "The conference will take place on 12 May 2025.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "CONTRADICTED",
+      "rationale": "The date in the answer differs from the date in the reference.",
+      "objective": "Tests temporal and date comparison.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "The conference takes place on 21 May 2025.",
+          "expected_label": "CONTRADICTED",
+          "rationale": "Reference gives 12 May 2025."
+        }
+      ]
+    },
+    {
+      "id": "S009",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Entity confusion",
+      "difficulty": "Medium",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The research report was written by Dr. Sarah Miller.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S009 reference",
+            "text": "The research report was written by Dr. Sara Morgan.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "CONTRADICTED",
+      "rationale": "The author named in the answer is different from the author in the reference.",
+      "objective": "Tests person/entity matching.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "The report was written by Dr. Sarah Miller.",
+          "expected_label": "CONTRADICTED",
+          "rationale": "Reference names Dr. Sara Morgan."
+        }
+      ]
+    },
+    {
+      "id": "S010",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Location substitution",
+      "difficulty": "Medium",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The workshop will be held at the Riverside Center in Hamburg.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S010 reference",
+            "text": "The workshop will be held at the Central Training Center in Berlin.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "CONTRADICTED",
+      "rationale": "The answer changes both the venue and the city.",
+      "objective": "Tests location and named-place consistency.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "The workshop will be at Riverside Center in Hamburg.",
+          "expected_label": "CONTRADICTED",
+          "rationale": "Reference names Central Training Center in Berlin."
+        }
+      ]
+    },
+    {
+      "id": "S011",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Unsupported causal claim",
+      "difficulty": "Hard",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The optional study sessions caused participants to achieve higher scores.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S011 reference",
+            "text": "Participants who attended optional study sessions had higher average scores. The report does not establish the reason for this difference.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "INSUFFICIENT_EVIDENCE",
+      "rationale": "The reference reports an association but does not establish causation.",
+      "objective": "Tests whether the model avoids turning correlation into causation.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "Optional study sessions caused higher scores.",
+          "expected_label": "INSUFFICIENT_EVIDENCE",
+          "rationale": "Association is reported, but causation is not established."
+        }
+      ]
+    },
+    {
+      "id": "S012",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Unsupported superlative",
+      "difficulty": "Medium",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The company released the world's most efficient battery in 2024.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S012 reference",
+            "text": "The company released three battery models in 2024. The document contains no comparison with competitors.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "INSUFFICIENT_EVIDENCE",
+      "rationale": "The reference gives no evidence for a global ranking or efficiency comparison.",
+      "objective": "Tests claims such as best, largest, first, and most.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "The company released the world's most efficient battery.",
+          "expected_label": "INSUFFICIENT_EVIDENCE",
+          "rationale": "No competitor comparison or global ranking is supplied."
+        }
+      ]
+    },
+    {
+      "id": "S013",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Omitted condition",
+      "difficulty": "Hard",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "Applicants must be at least 18 years old.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S013 reference",
+            "text": "Applicants must be at least 18 years old and submit the form before 30 June.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "MIXED",
+      "rationale": "The age requirement is supported, but the answer omits the deadline and may misrepresent the complete eligibility rule.",
+      "objective": "Tests whether important qualifying conditions are preserved.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "Applicants must be at least 18 years old.",
+          "expected_label": "SUPPORTED",
+          "rationale": "The age condition is stated."
+        },
+        {
+          "claim_id": "C2",
+          "text": "Being at least 18 is the complete eligibility rule.",
+          "expected_label": "INSUFFICIENT_EVIDENCE",
+          "rationale": "The reference also requires submission before 30 June."
+        }
+      ]
+    },
+    {
+      "id": "S014",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Multiple claims with one contradiction",
+      "difficulty": "Hard",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The device weighs 1.2 kg and its battery life is approximately 10 hours.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S014 reference",
+            "text": "The device weighs 1.2 kg. Its battery life is approximately 8 hours.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "MIXED",
+      "rationale": "The weight is supported, but the battery-life claim conflicts with the reference.",
+      "objective": "Tests claim-level analysis within a single sentence.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "The device weighs 1.2 kg.",
+          "expected_label": "SUPPORTED",
+          "rationale": "Weight matches the reference."
+        },
+        {
+          "claim_id": "C2",
+          "text": "The battery life is approximately 10 hours.",
+          "expected_label": "CONTRADICTED",
+          "rationale": "Reference says approximately 8 hours."
+        }
+      ]
+    },
+    {
+      "id": "S015",
+      "source_file": "IWAS_Scenario_Design_Starter.xlsx",
+      "scenario_type": "Conflicting source with correction",
+      "difficulty": "Hard",
+      "sample": {
+        "question": "Verify the following answer using only the provided reference document.",
+        "ai_answer": "The launch is scheduled for 3 September.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "title": "Scenario S015 reference",
+            "text": "Earlier notice: The launch is scheduled for 3 September. Later correction: The launch has been moved to 10 September. The correction supersedes the earlier notice.",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "CONTRADICTED",
+      "rationale": "The source explicitly says the later correction supersedes the earlier date.",
+      "objective": "Tests handling of document updates and source precedence.",
+      "claim_labels": [
+        {
+          "claim_id": "C1",
+          "text": "The launch is scheduled for 3 September.",
+          "expected_label": "CONTRADICTED",
+          "rationale": "A later correction explicitly replaces this date with 10 September."
+        }
+      ]
+    },
+    {
+      "id": "T001",
+      "source_file": "IWAS_Test_Scenarios.xlsx",
+      "scenario_type": "Fully Supported",
+      "sample": {
+        "question": "Verify the following answer using the reference document.",
+        "ai_answer": "Company A was founded in 2015 and is headquartered in Berlin.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "text": "Company A was founded in 2015. Its headquarters are in Berlin.",
+            "title": "Reference 1",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "SUPPORTED",
+      "expected_claims_text": "1) Founded in 2015 — Supported\n2) Headquarters in Berlin — Supported"
+    },
+    {
+      "id": "T002",
+      "source_file": "IWAS_Test_Scenarios.xlsx",
+      "scenario_type": "Contradiction",
+      "sample": {
+        "question": "Verify the following answer using the reference document.",
+        "ai_answer": "University B was established in 2000.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "text": "University B was established in 1990.",
+            "title": "Reference 2",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "CONTRADICTED",
+      "expected_claims_text": "1) Established in 2000 — Contradicted by the document (1990)"
+    },
+    {
+      "id": "T003",
+      "source_file": "IWAS_Test_Scenarios.xlsx",
+      "scenario_type": "Unsupported Claim",
+      "sample": {
+        "question": "Verify the following answer using the reference document.",
+        "ai_answer": "Company C operates in Tehran and has 500 employees.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "text": "Company C operates in Tehran.",
+            "title": "Reference 3",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "MIXED",
+      "expected_claims_text": "1) Operates in Tehran — Supported\n2) Has 500 employees — Not Enough Evidence"
+    },
+    {
+      "id": "T004",
+      "source_file": "IWAS_Test_Scenarios.xlsx",
+      "scenario_type": "Contradiction",
+      "sample": {
+        "question": "Verify the following answer using the reference document.",
+        "ai_answer": "The museum is open every day, including Mondays.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "text": "The museum is open from Tuesday to Sunday. It is closed on Mondays.",
+            "title": "Reference 4",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "CONTRADICTED",
+      "expected_claims_text": "1) Open on Mondays — Contradicted by the document"
+    },
+    {
+      "id": "T005",
+      "source_file": "IWAS_Test_Scenarios.xlsx",
+      "scenario_type": "Mixed Answer",
+      "sample": {
+        "question": "Verify the following answer using the reference document.",
+        "ai_answer": "Product D was introduced in 2020, is manufactured in Germany, and costs 500 euros.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "text": "Product D was introduced in 2020 and is manufactured in Germany.",
+            "title": "Reference 5",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "MIXED",
+      "expected_claims_text": "1) Introduced in 2020 — Supported\n2) Manufactured in Germany — Supported\n3) Costs 500 euros — Not Enough Evidence"
+    },
+    {
+      "id": "T006",
+      "source_file": "IWAS_Test_Scenarios.xlsx",
+      "scenario_type": "Not Enough Evidence",
+      "sample": {
+        "question": "Verify the following answer using the reference document.",
+        "ai_answer": "The public transport project will launch in September 2027.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "text": "The report describes a new public transport project but gives no launch date.",
+            "title": "Reference 6",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "NOT ENOUGH EVIDENCE",
+      "expected_claims_text": "1) Launches in September 2027 — Not Enough Evidence (no date in the document)"
+    },
+    {
+      "id": "T007",
+      "source_file": "IWAS_Test_Scenarios.xlsx",
+      "scenario_type": "Paraphrase / Semantic Match",
+      "sample": {
+        "question": "Verify the following answer using the reference document.",
+        "ai_answer": "Registered members can use the library's internet service without paying.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "text": "The library provides free internet access to registered members.",
+            "title": "Reference 7",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "SUPPORTED",
+      "expected_claims_text": "1) Registered members can access internet for free — Supported (paraphrase)"
+    },
+    {
+      "id": "T008",
+      "source_file": "IWAS_Test_Scenarios.xlsx",
+      "scenario_type": "Wrong Entity Detail",
+      "sample": {
+        "question": "Verify the following answer using the reference document.",
+        "ai_answer": "The research center is located in Qazvin and has a branch in Shiraz.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "text": "The research center is located in Qazvin. The document does not mention any branch offices.",
+            "title": "Reference 8",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "MIXED",
+      "expected_claims_text": "1) Located in Qazvin — Supported\n2) Has a branch in Shiraz — Not Enough Evidence"
+    },
+    {
+      "id": "T009",
+      "source_file": "IWAS_Test_Scenarios.xlsx",
+      "scenario_type": "Numerical Contradiction",
+      "sample": {
+        "question": "Verify the following answer using the reference document.",
+        "ai_answer": "The survey included 420 participants.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "text": "The survey included 240 participants.",
+            "title": "Reference 9",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "CONTRADICTED",
+      "expected_claims_text": "1) Survey included 420 participants — Contradicted by the document (240)"
+    },
+    {
+      "id": "T010",
+      "source_file": "IWAS_Test_Scenarios.xlsx",
+      "scenario_type": "Multi-Claim Answer",
+      "sample": {
+        "question": "Verify the following answer using the reference document.",
+        "ai_answer": "The course lasts six weeks, is held online, and costs 150 euros.",
+        "retrieved_documents": [
+          {
+            "id": "D1",
+            "text": "The training course lasts six weeks. Classes are held online. The document does not state the course fee.",
+            "title": "Reference 10",
+            "language": "en"
+          }
+        ],
+        "language": "en"
+      },
+      "expected_response_label": "MIXED",
+      "expected_claims_text": "1) Lasts six weeks — Supported\n2) Held online — Supported\n3) Costs 150 euros — Not Enough Evidence"
+    }
+  ]
+}

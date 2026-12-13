@@ -1,0 +1,22 @@
+{
+  "GROUNDED": {
+    "calibration": {
+      "correct": 25,
+      "n": 26
+    },
+    "audit": {
+      "correct": 15,
+      "n": 15
+    }
+  },
+  "HALLUCINATED": {
+    "calibration": {
+      "correct": 0,
+      "n": 8
+    },
+    "audit": {
+      "correct": 1,
+      "n": 3
+    }
+  }
+}
